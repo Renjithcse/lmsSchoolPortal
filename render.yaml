@@ -1,0 +1,42 @@
+# Free demo deploy: one Docker service (SPA + Express).
+# MongoDB: Atlas Free (set MONGO_URI in the Render dashboard).
+#
+# Create from https://dashboard.render.com → New → Blueprint
+# Repo: https://github.com/Renjithcse/lmsSchoolPortal.git
+#
+# After first deploy, set FRONTEND_URL to the real https://….onrender.com URL
+# (CORS + Secure cookies), then Manual Deploy → Deploy latest.
+
+services:
+  - type: web
+    name: lmsold-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      - key: FRONTEND_URL
+        # Replace after first deploy with https://lmsold-demo.onrender.com
+        # (or your exact Render URL from the dashboard).
+        value: https://lmsold-demo.onrender.com
+      - key: MONGO_URI
+        sync: false
+      - key: ACCESS_TOKEN_SECRET
+        generateValue: true
+      - key: REFRESH_TOKEN_SECRET
+        generateValue: true
+      - key: ACCESS_EXPIRES_IN
+        value: 30d
+      - key: REFRESH_EXPIRES_IN
+        value: 30d
+      - key: ACCESS_COOKIE_EXPIRES_IN
+        value: "30"
+      - key: REFRESH_COOKIE_EXPIRES_IN
+        value: "30"
+      - key: EMAIL_FROM
+        value: noreply@lmsold-demo.local
