@@ -21,9 +21,7 @@ services:
       - key: PORT
         value: "3001"
       - key: FRONTEND_URL
-        # Replace after first deploy with https://lmsold-demo.onrender.com
-        # (or your exact Render URL from the dashboard).
-        value: https://lmsold-demo.onrender.com
+        value: https://admin.globalfotech.net
       - key: MONGO_URI
         sync: false
       - key: ACCESS_TOKEN_SECRET
